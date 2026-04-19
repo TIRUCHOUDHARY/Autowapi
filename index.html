@@ -1,0 +1,3034 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoWA Pro - Official WhatsApp API Agency India</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --bg: #0F172A;
+      --bg2: #111827;
+      --card: #1E293B;
+      --primary: #25D366;
+      --primary2: #1da851;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --border: rgba(255, 255, 255, 0.08)
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      font-family: inherit
+    }
+
+    img {
+      max-width: 100%
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar {
+      width: 6px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg)
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 3px
+    }
+
+    /* UTILITIES */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: all .3s;
+      cursor: pointer;
+      border: none;
+      font-family: inherit
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #000;
+      box-shadow: 0 0 20px rgba(37, 211, 102, .35)
+    }
+
+    .btn-primary:hover {
+      background: var(--primary2);
+      transform: scale(1.02);
+      box-shadow: 0 0 30px rgba(37, 211, 102, .5)
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, .06);
+      color: var(--text);
+      border: 1.5px solid rgba(255, 255, 255, .15)
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, .12)
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 100px;
+      background: rgba(37, 211, 102, .1);
+      border: 1px solid rgba(37, 211, 102, .25);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+      margin-bottom: 16px
+    }
+
+    .section-sub {
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto
+    }
+
+    .text-center {
+      text-align: center
+    }
+
+    .glow {
+      box-shadow: 0 0 20px rgba(37, 211, 102, .35)
+    }
+
+    .glow-strong {
+      box-shadow: 0 0 30px rgba(37, 211, 102, .5)
+    }
+
+    .green {
+      color: var(--primary)
+    }
+
+    /* CARD */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      transition: all .3s
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(37, 211, 102, .2)
+    }
+
+    .card-glow {
+      border-color: rgba(37, 211, 102, .3);
+      box-shadow: 0 0 20px rgba(37, 211, 102, .12)
+    }
+
+    /* GRID */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px
+    }
+
+    /* ─── NAVBAR ─── */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: all .4s
+    }
+
+    #navbar.scrolled {
+      background: rgba(15, 23, 42, .92);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, .3)
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      white-space: nowrap
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(37, 211, 102, .4)
+    }
+
+    .logo-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: #000
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color .2s
+    }
+
+    .nav-links a:hover {
+      color: var(--text)
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .lang-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      transition: all .2s;
+      cursor: pointer
+    }
+
+    .lang-btn:hover {
+      border-color: rgba(37, 211, 102, .4);
+      background: rgba(37, 211, 102, .08)
+    }
+
+    .lang-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--primary)
+    }
+
+    .nav-phone {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px
+    }
+
+    .nav-phone svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--primary)
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      color: var(--text);
+      padding: 6px
+    }
+
+    .hamburger svg {
+      width: 26px;
+      height: 26px;
+      fill: var(--text)
+    }
+
+    /* MOBILE MENU */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, .98);
+      backdrop-filter: blur(20px);
+      flex-direction: column;
+      padding: 100px 30px 40px;
+      gap: 24px
+    }
+
+    #mobile-menu.open {
+      display: flex
+    }
+
+    #mobile-menu a {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px
+    }
+
+    .close-menu {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: none;
+      color: var(--text)
+    }
+
+    .close-menu svg {
+      width: 28px;
+      height: 28px;
+      fill: var(--text)
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 90px
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(37, 211, 102, .1), transparent);
+      pointer-events: none
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(37, 211, 102, .025) 1px, transparent 1px), linear-gradient(90deg, rgba(37, 211, 102, .025) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none
+    }
+
+    .hero-glow1 {
+      position: absolute;
+      top: 160px;
+      left: 25%;
+      width: 300px;
+      height: 300px;
+      background: rgba(37, 211, 102, .07);
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none
+    }
+
+    .hero-glow2 {
+      position: absolute;
+      top: 240px;
+      right: 25%;
+      width: 400px;
+      height: 400px;
+      background: rgba(37, 211, 102, .04);
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      width: 100%;
+      position: relative;
+      z-index: 1
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin-top: 32px
+    }
+
+    .hero-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .hero-tag svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--primary);
+      flex-shrink: 0
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px
+    }
+
+    .hero-heading {
+      font-size: clamp(34px, 4.5vw, 58px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px
+    }
+
+    .shimmer {
+      background: linear-gradient(90deg, var(--primary), #00ff88, var(--primary));
+      background-size: 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s linear infinite
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: 0%
+      }
+
+      100% {
+        background-position: 200%
+      }
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 540px
+    }
+
+    /* CHAT MOCKUP */
+    .chat-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center
+    }
+
+    .chat-box {
+      width: 300px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 80px rgba(0, 0, 0, .5);
+      position: relative;
+      z-index: 1
+    }
+
+    .chat-header {
+      background: #25D366;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .chat-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .chat-avatar svg {
+      width: 20px;
+      height: 20px;
+      fill: #fff
+    }
+
+    .chat-hname {
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff
+    }
+
+    .chat-hstatus {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .75);
+      display: flex;
+      align-items: center;
+      gap: 5px
+    }
+
+    .chat-hstatus::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fff;
+      display: inline-block
+    }
+
+    .chat-body {
+      background: #0d1117;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 220px
+    }
+
+    .msg {
+      max-width: 80%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-line;
+      animation: fadeInMsg .4s ease
+    }
+
+    @keyframes fadeInMsg {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .msg-user {
+      background: #25D366;
+      color: #000;
+      border-radius: 16px 16px 4px 16px;
+      align-self: flex-end
+    }
+
+    .msg-bot {
+      background: #1e2030;
+      color: #ddd;
+      border-radius: 16px 16px 16px 4px
+    }
+
+    .typing {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--primary);
+      font-size: 11px
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: bounce .8s infinite
+    }
+
+    .dot:nth-child(2) {
+      animation-delay: .15s
+    }
+
+    .dot:nth-child(3) {
+      animation-delay: .3s
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-4px)
+      }
+    }
+
+    .chat-footer {
+      background: #1a1a2e;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .chat-input {
+      flex: 1;
+      background: #0d1117;
+      border-radius: 20px;
+      padding: 8px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      border: none
+    }
+
+    .chat-send {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer
+    }
+
+    .chat-send svg {
+      width: 14px;
+      height: 14px;
+      fill: #000
+    }
+
+    .float-card {
+      position: absolute;
+      background: var(--card);
+      border: 1px solid rgba(37, 211, 102, .3);
+      border-radius: 16px;
+      padding: 12px 18px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, .4);
+      z-index: 2
+    }
+
+    .float-card .fc-label {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .float-card .fc-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary)
+    }
+
+    .float-top {
+      top: -20px;
+      right: -30px;
+      animation: floatUp 3s ease-in-out infinite
+    }
+
+    .float-bottom {
+      bottom: -20px;
+      left: -30px;
+      animation: floatDown 3.5s ease-in-out infinite
+    }
+
+    @keyframes floatUp {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-10px)
+      }
+    }
+
+    @keyframes floatDown {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(10px)
+      }
+    }
+
+    /* ─── TICKER ─── */
+    #ticker {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(30, 41, 59, .4);
+      padding: 14px 0;
+      overflow: hidden;
+      white-space: nowrap
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      gap: 48px;
+      animation: tick 22s linear infinite
+    }
+
+    @keyframes tick {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    .tick-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap
+    }
+
+    .tick-item svg {
+      width: 15px;
+      height: 15px;
+      fill: var(--primary);
+      flex-shrink: 0
+    }
+
+    /* ─── STATS ─── */
+    #stats {
+      padding: 72px 0;
+      background: var(--bg)
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: all .3s
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(37, 211, 102, .25)
+    }
+
+    .stat-icon {
+      margin: 0 auto 14px;
+      width: 48px;
+      height: 48px;
+      background: rgba(37, 211, 102, .1);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .stat-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--primary)
+    }
+
+    .stat-num {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--text)
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px
+    }
+
+    /* ─── GUARANTEE ─── */
+    #guarantee {
+      padding: 80px 0;
+      background: rgba(30, 41, 59, .3);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border)
+    }
+
+    .guarantee-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center
+    }
+
+    .seal-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative
+    }
+
+    .seal-outer {
+      width: 260px;
+      height: 260px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .seal-ring1 {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(37, 211, 102, .15)
+    }
+
+    .seal-ring2 {
+      position: absolute;
+      inset: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(37, 211, 102, .25);
+      animation: spin 20s linear infinite
+    }
+
+    .seal-ring3 {
+      position: absolute;
+      inset: 32px;
+      border-radius: 50%;
+      border: 2px dashed rgba(37, 211, 102, .4);
+      animation: spin 12s linear infinite reverse
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .seal-core {
+      position: relative;
+      z-index: 2;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(37, 211, 102, .2), rgba(37, 211, 102, .05));
+      border: 2px solid rgba(37, 211, 102, .5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(37, 211, 102, .25)
+    }
+
+    .seal-core svg {
+      width: 44px;
+      height: 44px;
+      fill: var(--primary);
+      margin-bottom: 6px
+    }
+
+    .seal-core .seal-pct {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--text)
+    }
+
+    .seal-core .seal-lbl {
+      font-size: 10px;
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: 1.5px
+    }
+
+    .guar-points {
+      list-style: none;
+      margin: 20px 0 30px
+    }
+
+    .guar-points li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--text);
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .guar-points li svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--primary);
+      flex-shrink: 0
+    }
+
+    /* ─── FEATURES ─── */
+    #features {
+      padding: 80px 0;
+      background: var(--bg)
+    }
+
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 50px
+    }
+
+    .feat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      transition: all .3s
+    }
+
+    .feat-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(37, 211, 102, .25)
+    }
+
+    .feat-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(37, 211, 102, .1);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px
+    }
+
+    .feat-icon svg {
+      width: 26px;
+      height: 26px;
+      fill: var(--primary)
+    }
+
+    .feat-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px
+    }
+
+    .feat-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65
+    }
+
+    /* ─── ROI ─── */
+    #roi {
+      padding: 80px 0;
+      background: rgba(30, 41, 59, .3);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border)
+    }
+
+    .roi-inner {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 24px;
+      margin-top: 50px
+    }
+
+    .roi-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px
+    }
+
+    .roi-panel h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .roi-panel h3 svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--primary)
+    }
+
+    .slider-group {
+      margin-bottom: 28px
+    }
+
+    .slider-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px
+    }
+
+    .slider-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text)
+    }
+
+    .slider-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary)
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--border);
+      outline: none;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 8px rgba(37, 211, 102, .5);
+      cursor: pointer
+    }
+
+    .roi-results {
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    .result-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px
+    }
+
+    .result-box .rb-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 500
+    }
+
+    .result-box .rb-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text)
+    }
+
+    .result-box .rb-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px
+    }
+
+    .result-box.highlight {
+      background: linear-gradient(135deg, rgba(37, 211, 102, .15), rgba(37, 211, 102, .05));
+      border-color: rgba(37, 211, 102, .4);
+      box-shadow: 0 0 20px rgba(37, 211, 102, .15)
+    }
+
+    .result-box.highlight .rb-label {
+      color: var(--primary)
+    }
+
+    .result-main {
+      background: linear-gradient(135deg, rgba(37, 211, 102, .2), rgba(37, 211, 102, .08));
+      border: 1px solid rgba(37, 211, 102, .4);
+      border-radius: 16px;
+      padding: 26px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(37, 211, 102, .15)
+    }
+
+    .result-main .rm-lbl {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 8px
+    }
+
+    .result-main .rm-val {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 4px
+    }
+
+    .result-main .rm-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px
+    }
+
+    /* ─── ROADMAP ─── */
+    #roadmap {
+      padding: 80px 0;
+      background: var(--bg)
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      margin-top: 50px;
+      position: relative
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative
+    }
+
+    .step-icon-wrap {
+      position: relative;
+      margin-bottom: 20px
+    }
+
+    .step-icon {
+      width: 52px;
+      height: 52px;
+      background: rgba(37, 211, 102, .1);
+      border: 2px solid rgba(37, 211, 102, .4);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 14px rgba(37, 211, 102, .2)
+    }
+
+    .step-icon svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--primary)
+    }
+
+    .step-num {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #000;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6
+    }
+
+    .steps-line {
+      position: absolute;
+      top: 25px;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(37, 211, 102, .4), transparent);
+      pointer-events: none
+    }
+
+    /* ─── TRUST ─── */
+    #trust {
+      padding: 80px 0;
+      background: rgba(30, 41, 59, .3);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border)
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 50px
+    }
+
+    .trust-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      transition: all .3s
+    }
+
+    .trust-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(37, 211, 102, .2)
+    }
+
+    .trust-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(37, 211, 102, .1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px
+    }
+
+    .trust-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: var(--primary)
+    }
+
+    .trust-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px
+    }
+
+    .trust-desc {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    .cert-bar {
+      margin-top: 50px;
+      border-top: 1px solid var(--border);
+      padding-top: 40px
+    }
+
+    .cert-label {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px
+    }
+
+    .cert-items {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color .2s
+    }
+
+    .cert-item:hover {
+      color: var(--text)
+    }
+
+    .cert-item svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--primary)
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials {
+      padding: 80px 0;
+      background: var(--bg)
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 50px
+    }
+
+    .testi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: all .3s
+    }
+
+    .testi-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(37, 211, 102, .2)
+    }
+
+    .stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 14px
+    }
+
+    .stars svg {
+      width: 15px;
+      height: 15px;
+      fill: var(--primary)
+    }
+
+    .testi-quote {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      flex: 1;
+      font-style: italic;
+      margin-bottom: 18px
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .testi-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(37, 211, 102, .15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--primary);
+      flex-shrink: 0
+    }
+
+    .testi-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text)
+    }
+
+    .testi-role {
+      font-size: 12px;
+      color: var(--primary)
+    }
+
+    /* ─── PRICING ─── */
+    #pricing {
+      padding: 80px 0;
+      background: rgba(30, 41, 59, .3);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border)
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1000px;
+      margin: 50px auto 0
+    }
+
+    .price-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      transition: all .3s;
+      position: relative
+    }
+
+    .price-card.popular {
+      border: 2px solid rgba(37, 211, 102, .5);
+      background: linear-gradient(160deg, rgba(37, 211, 102, .12), rgba(37, 211, 102, .04));
+      box-shadow: 0 0 30px rgba(37, 211, 102, .15);
+      transform: scale(1.03)
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #000;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 18px;
+      border-radius: 100px;
+      white-space: nowrap;
+      text-transform: uppercase
+    }
+
+    .price-tag {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px
+    }
+
+    .price-name {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 12px
+    }
+
+    .price-amount {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      margin-bottom: 6px
+    }
+
+    .price-rs {
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--primary)
+    }
+
+    .price-once {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 20px
+    }
+
+    .price-features {
+      list-style: none;
+      margin-bottom: 28px;
+      flex: 1
+    }
+
+    .price-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .price-features li svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--primary);
+      flex-shrink: 0
+    }
+
+    .price-help {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 14px;
+      color: var(--muted)
+    }
+
+    .price-help a {
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    .price-help a:hover {
+      text-decoration: underline
+    }
+
+    /* ─── FAQ ─── */
+    #faq {
+      padding: 80px 0;
+      background: var(--bg)
+    }
+
+    .faq-list {
+      max-width: 800px;
+      margin: 50px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+      gap: 12px;
+      transition: color .2s
+    }
+
+    .faq-q:hover {
+      color: var(--primary)
+    }
+
+    .faq-arrow {
+      width: 20px;
+      height: 20px;
+      fill: var(--muted);
+      transition: transform .3s;
+      flex-shrink: 0
+    }
+
+    .faq-item.open .faq-arrow {
+      transform: rotate(180deg);
+      fill: var(--primary)
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 24px 20px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75
+    }
+
+    .faq-item.open .faq-a {
+      display: block
+    }
+
+    /* ─── FORM ─── */
+    #contact {
+      padding: 80px 0;
+      background: rgba(30, 41, 59, .3);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden
+    }
+
+    .contact-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(37, 211, 102, .05), transparent);
+      pointer-events: none
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center
+    }
+
+    .contact-points {
+      list-style: none;
+      margin: 20px 0 30px
+    }
+
+    .contact-points li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--text);
+      padding: 8px 0
+    }
+
+    .contact-points li svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--primary);
+      flex-shrink: 0
+    }
+
+    .wa-direct {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 24px
+    }
+
+    .wa-direct-icon {
+      width: 44px;
+      height: 44px;
+      background: rgba(37, 211, 102, .15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .wa-direct-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: var(--primary)
+    }
+
+    .wa-direct-lbl {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .wa-direct-num {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      transition: color .2s
+    }
+
+    .wa-direct-num:hover {
+      color: var(--primary)
+    }
+
+    .form-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 34px
+    }
+
+    .form-panel h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 22px
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    .form-group {
+      margin-bottom: 16px
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 7px
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--text);
+      font-family: inherit;
+      outline: none;
+      transition: border-color .2s
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary)
+    }
+
+    .form-group select option {
+      background: var(--bg2)
+    }
+
+    .form-group textarea {
+      resize: none;
+      height: 90px
+    }
+
+    .form-disclaimer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 60px 0 30px;
+      background: var(--bg);
+      border-top: 1px solid var(--border)
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 14px 0 20px;
+      max-width: 280px
+    }
+
+    .footer-col h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .footer-col ul li {
+      font-size: 14px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: color .2s
+    }
+
+    .footer-col ul li:hover {
+      color: var(--text)
+    }
+
+    .footer-col ul li svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--primary);
+      flex-shrink: 0
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .footer-bottom p {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    /* ─── FLOATING WA ─── */
+    #float-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999
+    }
+
+    .float-btn {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(37, 211, 102, .5);
+      cursor: pointer;
+      border: none;
+      position: relative;
+      transition: transform .3s
+    }
+
+    .float-btn:hover {
+      transform: scale(1.1)
+    }
+
+    .float-btn svg {
+      width: 30px;
+      height: 30px;
+      fill: #000
+    }
+
+    .float-ping {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: ping 2s cubic-bezier(0, 0, .2, 1) infinite;
+      opacity: .4
+    }
+
+    @keyframes ping {
+
+      75%,
+      100% {
+        transform: scale(1.8);
+        opacity: 0
+      }
+    }
+
+    .float-tooltip {
+      position: absolute;
+      right: 76px;
+      bottom: 14px;
+      background: var(--card);
+      border: 1px solid rgba(37, 211, 102, .3);
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, .4);
+      color: var(--text)
+    }
+
+    .float-tooltip::after {
+      content: '';
+      position: absolute;
+      right: -6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 10px;
+      background: var(--card);
+      border-right: 1px solid rgba(37, 211, 102, .3);
+      border-top: 1px solid rgba(37, 211, 102, .3);
+      transform: translateY(-50%) rotate(45deg)
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width:1024px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .feat-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
+      .steps-line {
+        display: none
+      }
+
+      .testi-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .trust-grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(max-width:768px) {
+
+      .nav-links,
+      .nav-right {
+        display: none
+      }
+
+      .hamburger {
+        display: block
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr
+      }
+
+      .chat-wrap {
+        display: none
+      }
+
+      .hero-btns {
+        flex-direction: column
+      }
+
+      .hero-btns .btn {
+        justify-content: center
+      }
+
+      .guarantee-inner {
+        grid-template-columns: 1fr
+      }
+
+      .seal-wrap {
+        order: -1
+      }
+
+      .roi-inner {
+        grid-template-columns: 1fr
+      }
+
+      .contact-inner {
+        grid-template-columns: 1fr
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr
+      }
+
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .feat-grid,
+      .steps-grid,
+      .testi-grid,
+      .pricing-grid,
+      .trust-grid {
+        grid-template-columns: 1fr
+      }
+
+      .form-row {
+        grid-template-columns: 1fr
+      }
+
+      .price-card.popular {
+        transform: none
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">
+          <div class="logo-icon"><svg viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+              <path
+                d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.532 5.862L0 24l6.29-1.51A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 01-5.064-1.404l-.363-.215-3.735.897.935-3.626-.236-.372A9.791 9.791 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z" />
+            </svg></div>
+          AutoWA<span class="green">Pro</span>
+        </a>
+        <div class="nav-links">
+          <a href="#features" data-key="nav_features">Features</a>
+          <a href="#roi" data-key="nav_roi">ROI Calculator</a>
+          <a href="#roadmap" data-key="nav_roadmap">How it Works</a>
+          <a href="#pricing" data-key="nav_pricing">Pricing</a>
+          <a href="#faq" data-key="nav_faq">FAQ</a>
+        </div>
+        <div class="nav-right">
+          <button class="lang-btn" onclick="toggleLang()" id="lang-btn">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z" />
+            </svg>
+            <span id="lang-label">हिंदी</span>
+          </button>
+          <span class="nav-phone">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+            </svg>
+            +91 8302772264
+          </span>
+          <button class="btn btn-primary" onclick="openWA()" data-key="nav_demo">
+            <svg style="width:18px;height:18px;fill:#000" viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+              <path
+                d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.532 5.862L0 24l6.29-1.51A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 01-5.064-1.404l-.363-.215-3.735.897.935-3.626-.236-.372A9.791 9.791 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z" />
+            </svg>
+            Free Demo
+          </button>
+        </div>
+        <button class="hamburger" onclick="toggleMenu()"><svg viewBox="0 0 24 24">
+            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+          </svg></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu">
+    <button class="close-menu" onclick="toggleMenu()"><svg viewBox="0 0 24 24">
+        <path
+          d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+      </svg></button>
+    <a href="#features" onclick="toggleMenu()" data-key="nav_features">Features</a>
+    <a href="#roi" onclick="toggleMenu()" data-key="nav_roi">ROI Calculator</a>
+    <a href="#roadmap" onclick="toggleMenu()" data-key="nav_roadmap">How it Works</a>
+    <a href="#pricing" onclick="toggleMenu()" data-key="nav_pricing">Pricing</a>
+    <a href="#faq" onclick="toggleMenu()" data-key="nav_faq">FAQ</a>
+    <button class="btn btn-primary" onclick="openWA();toggleMenu()" data-key="nav_demo"
+      style="justify-content:center">Free Demo</button>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-glow1"></div>
+    <div class="hero-glow2"></div>
+    <div class="container" style="width:100%;position:relative;z-index:1;padding-top:30px;padding-bottom:60px">
+      <div class="hero-inner">
+        <div>
+          <div class="badge"><svg style="width:18px;height:18px;fill:var(--primary)" viewBox="0 0 24 24">
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+            </svg><span data-key="hero_badge">Official Meta Business Partner</span><span
+              style="width:8px;height:8px;border-radius:50%;background:var(--primary);display:inline-block;animation:ping 2s infinite"></span>
+          </div>
+          <h1 class="hero-heading"><span data-key="hero_h1">Transform Your Business with</span> <span class="shimmer"
+              data-key="hero_h2">100% Automated</span><br><span data-key="hero_h3">WhatsApp API</span></h1>
+          <p class="hero-sub" data-key="hero_sub">Get the Official Meta API setup without GST. Powered by our exclusive
+            Agent Method — 24/7 auto-reply, bulk messaging, AI chatbots, and zero paperwork.</p>
+          <div class="hero-btns">
+            <button class="btn btn-primary" onclick="openWA()">
+              <svg style="width:20px;height:20px;fill:#000" viewBox="0 0 24 24">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                <path
+                  d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.532 5.862L0 24l6.29-1.51A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 01-5.064-1.404l-.363-.215-3.735.897.935-3.626-.236-.372A9.791 9.791 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z" />
+              </svg>
+              <span data-key="hero_cta1">Book Free Demo Now</span>
+            </button>
+            <button class="btn btn-outline"
+              onclick="document.getElementById('roadmap').scrollIntoView({behavior:'smooth'})">
+              <svg style="width:18px;height:18px;fill:var(--text)" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <span data-key="hero_cta2">See How It Works</span>
+            </button>
+          </div>
+          <div class="hero-tags">
+            <span class="hero-tag"><svg viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" />
+              </svg><span data-key="hero_tag1">No GST Required</span></span>
+            <span class="hero-tag"><svg viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" />
+              </svg><span data-key="hero_tag2">No Website Needed</span></span>
+            <span class="hero-tag"><svg viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" />
+              </svg><span data-key="hero_tag3">24hr Setup</span></span>
+            <span class="hero-tag"><svg viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" />
+              </svg><span data-key="hero_tag4">100% Success Rate</span></span>
+          </div>
+        </div>
+        <!-- Chat Mockup -->
+        <div class="chat-wrap">
+          <div style="position:relative">
+            <div style="position:absolute;inset:0;background:rgba(37,211,102,.12);border-radius:24px;filter:blur(50px)">
+            </div>
+            <div class="chat-box">
+              <div class="chat-header">
+                <div class="chat-avatar"><svg viewBox="0 0 24 24" style="fill:#fff;width:20px;height:20px">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z" />
+                  </svg></div>
+                <div>
+                  <div class="chat-hname" data-key="chat_name">Your Business Bot</div>
+                  <div class="chat-hstatus" data-key="chat_status">Online — Automated</div>
+                </div>
+              </div>
+              <div class="chat-body" id="chat-body"></div>
+              <div class="chat-footer">
+                <div class="chat-input" data-key="chat_placeholder">Type a message...</div>
+                <button class="chat-send"><svg viewBox="0 0 24 24">
+                    <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                  </svg></button>
+              </div>
+            </div>
+            <div class="float-card float-top">
+              <div class="fc-label" data-key="fc_resp">Response Time</div>
+              <div class="fc-val" data-key="fc_val">Instant</div>
+            </div>
+            <div class="float-card float-bottom">
+              <div class="fc-label" data-key="fc_users">Active Users</div>
+              <div class="fc-val">500+ <span style="color:var(--muted);font-size:12px;font-weight:500"
+                  data-key="fc_biz">Businesses</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div id="ticker">
+    <div class="ticker-track" id="ticker-track"></div>
+  </div>
+
+  <!-- STATS -->
+  <section id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon"><svg viewBox="0 0 24 24">
+              <path
+                d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+            </svg></div>
+          <div class="stat-num"><span class="count" data-target="500">0</span>+</div>
+          <div class="stat-label" data-key="stat1">Businesses Served</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><svg viewBox="0 0 24 24">
+              <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z" />
+            </svg></div>
+          <div class="stat-num"><span class="count" data-target="99">0</span>.9%</div>
+          <div class="stat-label" data-key="stat2">Setup Success Rate</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><svg viewBox="0 0 24 24">
+              <path
+                d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z" />
+            </svg></div>
+          <div class="stat-num"><span class="count" data-target="24">0</span><span data-key="stat3_sfx">hrs</span></div>
+          <div class="stat-label" data-key="stat3">Avg Setup Time</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><svg viewBox="0 0 24 24">
+              <path
+                d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z" />
+            </svg></div>
+          <div class="stat-num"><span class="count" data-target="15">0</span>+</div>
+          <div class="stat-label" data-key="stat4">States Covered</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUARANTEE -->
+  <section id="guarantee">
+    <div class="container">
+      <div class="guarantee-inner">
+        <div class="seal-wrap">
+          <div class="seal-outer">
+            <div class="seal-ring1"></div>
+            <div class="seal-ring2"></div>
+            <div class="seal-ring3"></div>
+            <div class="seal-core"><svg viewBox="0 0 24 24">
+                <path
+                  d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
+              </svg>
+              <div class="seal-pct">100%</div>
+              <div class="seal-lbl" data-key="seal_lbl">GUARANTEED</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="badge"><svg style="width:16px;height:16px;fill:var(--primary)" viewBox="0 0 24 24">
+              <path
+                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+            </svg><span data-key="guar_badge">Exclusive Agent Method</span></div>
+          <h2 class="section-title" data-key="guar_title">India's Only <span class="green">"100% Guaranteed"</span> Meta
+            API Setup</h2>
+          <p style="color:var(--muted);margin-bottom:22px;font-size:15px;line-height:1.75" data-key="guar_sub">
+            Traditional Meta setup requires GST, an active website, and weeks of back-and-forth. Our proprietary Agent
+            Method bypasses all of that — done 500+ times, works every single time.</p>
+          <ul class="guar-points" id="guar-points"></ul>
+          <button class="btn btn-primary" onclick="openWA()" data-key="guar_cta">
+            <svg style="width:18px;height:18px;fill:#000" viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+              <path
+                d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.532 5.862L0 24l6.29-1.51A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 01-5.064-1.404l-.363-.215-3.735.897.935-3.626-.236-.372A9.791 9.791 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z" />
+            </svg>
+            Claim Free Consultation
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="container">
+      <div class="text-center">
+        <div class="badge"><svg style="width:16px;height:16px;fill:var(--primary)" viewBox="0 0 24 24">
+            <path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z" />
+          </svg><span data-key="feat_badge">What You Get</span></div>
+        <h2 class="section-title" data-key="feat_title">Everything to Automate & Scale Your Business</h2>
+        <p class="section-sub" data-key="feat_sub">Designed specifically for Indian businesses — powerful tools at
+          small-business prices.</p>
+      </div>
+      <div class="feat-grid" id="feat-grid"></div>
+    </div>
+  </section>
+
+  <!-- ROI CALCULATOR -->
+  <section id="roi">
+    <div class="container">
+      <div class="text-center">
+        <div class="badge"><svg style="width:16px;height:16px;fill:var(--primary)" viewBox="0 0 24 24">
+            <path
+              d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z" />
+          </svg><span data-key="roi_badge">Revenue Calculator</span></div>
+        <h2 class="section-title" data-key="roi_title">How Much Extra Will You Earn?</h2>
+        <p class="section-sub" data-key="roi_sub">Move the sliders to see your projected revenue boost with WhatsApp
+          automation.</p>
+      </div>
+      <div class="roi-inner" style="margin-top:50px">
+        <div class="roi-panel">
+          <h3><svg viewBox="0 0 24 24">
+              <path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z" />
+            </svg><span data-key="roi_panel_title">Your Business Numbers</span></h3>
+          <div class="slider-group">
+            <div class="slider-row"><span class="slider-label" data-key="roi_l1">Monthly Leads / Inquiries</span><span
+                class="slider-value" id="val-leads">200</span></div>
+            <input type="range" id="sl-leads" min="10" max="5000" step="10" value="200" oninput="calcROI()">
+          </div>
+          <div class="slider-group">
+            <div class="slider-row"><span class="slider-label" data-key="roi_l2">Current Conversion Rate</span><span
+                class="slider-value" id="val-conv">5%</span></div>
+            <input type="range" id="sl-conv" min="1" max="50" step="1" value="5" oninput="calcROI()">
+          </div>
+          <div class="slider-group">
+            <div class="slider-row"><span class="slider-label" data-key="roi_l3">Average Order Value (₹)</span><span
+                class="slider-value" id="val-aov">₹8,000</span></div>
+            <input type="range" id="sl-aov" min="500" max="100000" step="500" value="8000" oninput="calcROI()">
+          </div>
+        </div>
+        <div class="roi-results">
+          <div class="result-box">
+            <div class="rb-label" data-key="roi_without">Without Automation</div>
+            <div class="rb-val" id="res-curr">₹0</div>
+            <div class="rb-sub" data-key="roi_permonth">per month</div>
+          </div>
+          <div class="result-box highlight">
+            <div class="rb-label" data-key="roi_with">With AutoWA Pro</div>
+            <div class="rb-val" id="res-proj">₹0</div>
+            <div class="rb-sub" data-key="roi_boost">2.5x conversion boost</div>
+          </div>
+          <div class="result-main">
+            <div class="rm-lbl" data-key="roi_yearly">EXTRA EARNINGS PER YEAR</div>
+            <div class="rm-val" id="res-year">₹0</div>
+            <div class="rm-sub" id="res-month-sub">= ₹0 /month extra</div>
+            <button class="btn btn-primary" onclick="openWA()" style="width:100%;justify-content:center"
+              data-key="roi_cta">
+              <svg style="width:18px;height:18px;fill:#000" viewBox="0 0 24 24">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                <path
+                  d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.532 5.862L0 24l6.29-1.51A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 01-5.064-1.404l-.363-.215-3.735.897.935-3.626-.236-.372A9.791 9.791 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z" />
+              </svg>
+              Start Earning More
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap">
+    <div class="container">
+      <div class="text-center">
+        <div class="badge"><svg style="width:16px;height:16px;fill:var(--primary)" viewBox="0 0 24 24">
+            <path
+              d="M9.19 6.35c-2.04 2.29-3.44 5.58-3.57 5.89L2 10.69 6.57 6.12l2.62.23zm10.46 7.46l-4.57 4.57-1.55-3.62c.31-.13 3.59-1.53 5.89-3.57l.23 2.62zM13.5 2.1L4.07 11.53c-.39.39-.39 1.02 0 1.41l6.99 6.99c.39.39 1.02.39 1.41 0L21.9 10.5C23.24 9.16 24 7.38 24 5.5c0-3.59-2.91-5.5-5.5-5.5-1.88 0-3.66.76-5 2.1zM18 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" />
+          </svg><span data-key="road_badge">The Process</span></div>
+        <h2 class="section-title" data-key="road_title">Live in 5 Simple Steps</h2>
+        <p class="section-sub" data-key="road_sub">We do the hard work. You just sit back and watch your business
+          automate.</p>
+      </div>
+      <div class="steps-grid" id="steps-grid">
+        <div class="steps-line"></div>
+      </div>
+      <div class="text-center" style="margin-top:50px">
+        <button class="btn btn-primary" onclick="openWA()" data-key="road_cta">
+          <svg style="width:18px;height:18px;fill:#000" viewBox="0 0 24 24">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+            <path
+              d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.532 5.862L0 24l6.29-1.51A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 01-5.064-1.404l-.363-.215-3.735.897.935-3.626-.236-.372A9.791 9.791 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z" />
+          </svg>
+          Start My Setup Today
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section id="trust">
+    <div class="container">
+      <div class="text-center">
+        <div class="badge"><svg style="width:16px;height:16px;fill:var(--primary)" viewBox="0 0 24 24">
+            <path
+              d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
+          </svg><span data-key="trust_badge">Why AutoWA Pro</span></div>
+        <h2 class="section-title" data-key="trust_title">Why 500+ Businesses Choose Us</h2>
+      </div>
+      <div class="trust-grid" id="trust-grid"></div>
+      <div class="cert-bar">
+        <div class="cert-label" data-key="cert_label">Trusted & Certified</div>
+        <div class="cert-items" id="cert-items"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="text-center">
+        <div class="badge"><svg style="width:16px;height:16px;fill:var(--primary)" viewBox="0 0 24 24">
+            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+          </svg><span data-key="testi_badge">Success Stories</span></div>
+        <h2 class="section-title" data-key="testi_title">Real Businesses. Real Results.</h2>
+        <p class="section-sub" data-key="testi_sub">From cloth merchants in Surat to coaching institutes in Delhi —
+          here's what our clients say.</p>
+      </div>
+      <div class="testi-grid" id="testi-grid"></div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="container">
+      <div class="text-center">
+        <div class="badge"><svg style="width:16px;height:16px;fill:var(--primary)" viewBox="0 0 24 24">
+            <path
+              d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z" />
+          </svg><span data-key="price_badge">Pricing Plans</span></div>
+        <h2 class="section-title" data-key="price_title">Transparent Pricing, Zero Surprises</h2>
+        <p class="section-sub" data-key="price_sub">One-time setup fee. No monthly subscriptions. No hidden charges.</p>
+      </div>
+      <div class="pricing-grid" id="pricing-grid"></div>
+      <div class="price-help"><span data-key="price_help">Not sure which plan?</span> <a onclick="openWA()"
+          data-key="price_help_link">Chat with us on WhatsApp</a></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="text-center">
+        <div class="badge"><svg style="width:16px;height:16px;fill:var(--primary)" viewBox="0 0 24 24">
+            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+          </svg><span data-key="faq_badge">Common Questions</span></div>
+        <h2 class="section-title" data-key="faq_title">Your Questions, Our Answers</h2>
+      </div>
+      <div class="faq-list" id="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM -->
+  <section id="contact">
+    <div class="contact-bg"></div>
+    <div class="container" style="position:relative;z-index:1">
+      <div class="contact-inner">
+        <div>
+          <div class="badge"><svg style="width:16px;height:16px;fill:var(--primary)" viewBox="0 0 24 24">
+              <path
+                d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+            </svg><span data-key="form_badge">Free Consultation</span></div>
+          <h2 class="section-title"><span data-key="form_h1">Book Your</span> <span class="green"
+              data-key="form_h2">Free Demo</span> <span data-key="form_h3">Today</span></h2>
+          <p style="color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:20px" data-key="form_sub">Fill in
+            your details and our WhatsApp expert will connect within 30 minutes — no pushy sales, just honest advice.
+          </p>
+          <ul class="contact-points" id="contact-points"></ul>
+          <div class="wa-direct">
+            <div class="wa-direct-icon"><svg viewBox="0 0 24 24">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                <path
+                  d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.532 5.862L0 24l6.29-1.51A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 01-5.064-1.404l-.363-.215-3.735.897.935-3.626-.236-.372A9.791 9.791 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z" />
+              </svg></div>
+            <div>
+              <div class="wa-direct-lbl" data-key="form_direct">Direct WhatsApp</div>
+              <a href="https://wa.me/918302772264" target="_blank" class="wa-direct-num">+91 8302772264</a>
+            </div>
+          </div>
+        </div>
+        <div class="form-panel">
+          <h3 data-key="form_panel_title">Get Free Demo</h3>
+          <form id="demo-form" onsubmit="submitForm(event)">
+            <div class="form-row">
+              <div class="form-group"><label data-key="form_name">Your Name *</label><input id="f-name" required
+                  placeholder="Rajesh Kumar"></div>
+              <div class="form-group"><label data-key="form_phone">Phone Number *</label><input id="f-phone" required
+                  type="tel" placeholder="9876543210"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label data-key="form_biz">Business Type *</label>
+                <select id="f-biz" required>
+                  <option value="" data-key="form_select">Select type</option>
+                </select>
+              </div>
+              <div class="form-group"><label data-key="form_city">City</label><input id="f-city"
+                  placeholder="Delhi, Mumbai..."></div>
+            </div>
+            <div class="form-group"><label data-key="form_msg">Any Specific Question? (optional)</label><textarea
+                id="f-msg" placeholder="E.g. Do I need GST? How long does setup take?"></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">
+              <svg style="width:18px;height:18px;fill:#000" viewBox="0 0 24 24">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                <path
+                  d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.532 5.862L0 24l6.29-1.51A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 01-5.064-1.404l-.363-.215-3.735.897.935-3.626-.236-.372A9.791 9.791 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z" />
+              </svg>
+              <span data-key="form_submit">Book Free Demo on WhatsApp</span>
+            </button>
+            <p class="form-disclaimer" data-key="form_disc">We reply within 30 minutes. No spam, ever.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo" style="margin-bottom:6px">
+            <div class="logo-icon"><svg viewBox="0 0 24 24" style="fill:#000">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                <path
+                  d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.532 5.862L0 24l6.29-1.51A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 01-5.064-1.404l-.363-.215-3.735.897.935-3.626-.236-.372A9.791 9.791 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z" />
+              </svg></div>AutoWA<span class="green">Pro</span>
+          </div>
+          <p data-key="foot_tagline">India's most trusted WhatsApp Business API agency. We help small businesses
+            automate and scale with official Meta API.</p>
+          <button class="btn btn-primary" onclick="openWA()" style="padding:10px 20px;font-size:14px"
+            data-key="foot_chat">
+            <svg style="width:16px;height:16px;fill:#000" viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+              <path
+                d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.532 5.862L0 24l6.29-1.51A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 01-5.064-1.404l-.363-.215-3.735.897.935-3.626-.236-.372A9.791 9.791 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z" />
+            </svg>
+            Chat on WhatsApp
+          </button>
+        </div>
+        <div class="footer-col">
+          <h4 data-key="foot_srv_title">Services</h4>
+          <ul id="foot-services"></ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-key="foot_con_title">Contact</h4>
+          <ul>
+            <li onclick="window.open('tel:+918302772264')"><svg viewBox="0 0 24 24">
+                <path
+                  d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+              </svg>+91 8302772264</li>
+            <li onclick="openWA()"><svg viewBox="0 0 24 24">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                <path
+                  d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.532 5.862L0 24l6.29-1.51A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 01-5.064-1.404l-.363-.215-3.735.897.935-3.626-.236-.372A9.791 9.791 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z" />
+              </svg><span data-key="foot_chat">Chat on WhatsApp</span></li>
+            <li><svg viewBox="0 0 24 24">
+                <path
+                  d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+              </svg><span data-key="foot_states">India (15+ States)</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-key="foot_rights">© 2025 AutoWA Pro. All rights reserved.</p>
+        <p data-key="foot_made">Made with ❤️ in India — Serving 500+ businesses</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WA -->
+  <div id="float-wa">
+    <div class="float-tooltip" data-key="float_tip">Chat with us!</div>
+    <button class="float-btn" onclick="openWA()">
+      <div class="float-ping"></div>
+      <svg viewBox="0 0 24 24">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+        <path
+          d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.532 5.862L0 24l6.29-1.51A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 01-5.064-1.404l-.363-.215-3.735.897.935-3.626-.236-.372A9.791 9.791 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z" />
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    // ─── DATA ───────────────────────────────────────────────
+    const WA = "918302772264";
+    const lang = {
+      en: {
+        nav_features: "Features", nav_roi: "ROI Calculator", nav_roadmap: "How it Works", nav_pricing: "Pricing", nav_faq: "FAQ", nav_demo: "Free Demo",
+        hero_badge: "Official Meta Business Partner", hero_h1: "Transform Your Business with", hero_h2: "100% Automated", hero_h3: "WhatsApp API",
+        hero_sub: "Get the Official Meta API setup without GST. Powered by our exclusive Agent Method — 24/7 auto-reply, bulk messaging, AI chatbots, and zero paperwork.",
+        hero_cta1: "Book Free Demo Now", hero_cta2: "See How It Works",
+        hero_tag1: "No GST Required", hero_tag2: "No Website Needed", hero_tag3: "24hr Setup", hero_tag4: "100% Success Rate",
+        chat_name: "Your Business Bot", chat_status: "Online — Automated", chat_placeholder: "Type a message...", fc_resp: "Response Time", fc_val: "Instant", fc_users: "Active Users", fc_biz: "Businesses",
+        seal_lbl: "GUARANTEED",
+        guar_badge: "Exclusive Agent Method", guar_title: 'India\'s Only "100% Guaranteed" Meta API Setup',
+        guar_sub: "Traditional Meta setup requires GST, an active website, and weeks of back-and-forth. Our proprietary Agent Method bypasses all of that — done 500+ times, works every single time.",
+        guar_cta: "Claim Free Consultation",
+        guar_points: ["No GST Required — verified without it", "No Website Needed — we provide documentation", "Udyam/MSME registration handled by us", "Official Green-Tick eligible API activation", "100% money-back guarantee if setup fails"],
+        stat1: "Businesses Served", stat2: "Setup Success Rate", stat3: "Avg Setup Time", stat3_sfx: "hrs", stat4: "States Covered",
+        feat_badge: "What You Get", feat_title: "Everything to Automate & Scale Your Business", feat_sub: "Designed specifically for Indian businesses — powerful tools at small-business prices.",
+        features: [
+          { title: "Official API — Zero Block Risk", desc: "Get the real Meta-verified API. Your WhatsApp number is completely safe — no grey-zone tools, no bans, ever." },
+          { title: "Smart AI Chatbots 24/7", desc: "Answer customer queries instantly, collect leads, send catalogues, and book appointments — even at 3 AM." },
+          { title: "Bulk Broadcast Campaigns", desc: "Send promotional messages to unlimited contacts. Announce offers, new stock, or events in one click." },
+          { title: "Zero Paperwork", desc: "No GST? No website? No problem. We file your Udyam/MSME registration and handle all Meta documentation." },
+          { title: "Live in 24–48 Hours", desc: "Fastest WhatsApp API setup in India. While others take weeks, we go live in under 2 days — guaranteed." },
+          { title: "Lifetime Dedicated Support", desc: "A real human team, not a bot. We train you, solve issues, and stand by you long after setup is done." }
+        ],
+        roi_badge: "Revenue Calculator", roi_title: "How Much Extra Will You Earn?", roi_sub: "Move the sliders to see your projected revenue boost with WhatsApp automation.",
+        roi_panel_title: "Your Business Numbers", roi_l1: "Monthly Leads / Inquiries", roi_l2: "Current Conversion Rate", roi_l3: "Average Order Value (₹)",
+        roi_without: "Without Automation", roi_with: "With AutoWA Pro", roi_boost: "2.5x conversion boost", roi_permonth: "per month",
+        roi_yearly: "EXTRA EARNINGS PER YEAR", roi_cta: "Start Earning More",
+        road_badge: "The Process", road_title: "Live in 5 Simple Steps", road_sub: "We do the hard work. You just sit back and watch your business automate.",
+        road_cta: "Start My Setup Today",
+        steps: [
+          { title: "Free Consultation", desc: "15-min call to understand your business goals and needs." },
+          { title: "Document Handling", desc: "We file Udyam/MSME registration on your behalf — you do nothing." },
+          { title: "Meta Verification", desc: "Our Agent Method gets you verified without GST or website." },
+          { title: "API Integration", desc: "AI chatbots, auto-replies, and bulk messaging — all configured." },
+          { title: "Go Live & Scale", desc: "You're live! Start automating leads and watch revenue grow." }
+        ],
+        trust_badge: "Why AutoWA Pro", trust_title: "Why 500+ Businesses Choose Us",
+        trust_items: [
+          { title: "Fastest Setup in India", desc: "24–48 hour guaranteed API activation" },
+          { title: "100% Block-Safe", desc: "Official Meta API — zero ban risk ever" },
+          { title: "Expert Human Support", desc: "Real team, not bots — always available" },
+          { title: "No Hidden Costs", desc: "One-time fee, transparent pricing" },
+          { title: "No GST Needed", desc: "Our Agent Method bypasses this requirement" },
+          { title: "500+ Businesses Served", desc: "Across 15+ states, 20+ industries" }
+        ],
+        cert_label: "Trusted & Certified",
+        cert_items: ["Meta Authorized Partner", "ISO Certified Process", "5000+ APIs Activated", "15+ States Covered"],
+        testi_badge: "Success Stories", testi_title: "Real Businesses. Real Results.", testi_sub: "From cloth merchants in Surat to coaching institutes in Delhi — here's what our clients say.",
+        testimonials: [
+          { n: "Rajesh Kumar", r: "Cloth Merchant, Surat", i: "RK", q: "I had no GST and no website. AutoWA Pro handled everything. Now customers automatically get updates on new stock. Sales up 40%!" },
+          { n: "Anjali Sharma", r: "Coaching Institute, Delhi", i: "AS", q: "We used to manually reply to 200+ student queries daily. The AI chatbot handles 90% automatically. Best investment for my institute." },
+          { n: "Vikram Singh", r: "Restaurant Owner, Mumbai", i: "VS", q: "The broadcast feature is a game-changer. Whenever we have a weekend special, tables are fully booked within hours of sending." },
+          { n: "Priya Mehta", r: "Real Estate Agent, Pune", i: "PM", q: "Property inquiries are automated. When someone fills a form, they instantly get WhatsApp with property details. Zero missed follow-ups!" }
+        ],
+        price_badge: "Pricing Plans", price_title: "Transparent Pricing, Zero Surprises", price_sub: "One-time setup fee. No monthly subscriptions. No hidden charges.",
+        price_help: "Not sure which plan?", price_help_link: "Chat with us on WhatsApp", price_popular: "Most Popular", price_once: "one-time",
+        plans: [
+          { name: "Starter", tag: "Perfect for beginners", price: "4,999", features: ["Official API Setup", "1 AI Chatbot Flow", "1,000 Messages/day", "Basic Auto-Reply", "3 Months Support"], cta: "Get Started" },
+          { name: "Professional", tag: "Most Popular", price: "9,999", features: ["Full Meta API Setup", "5 AI Chatbot Flows", "Unlimited Messages", "Smart AI Replies", "Bulk Broadcast Tool", "CRM Integration", "Priority Support", "6 Months Support"], cta: "Get Best Deal", popular: true },
+          { name: "Enterprise", tag: "For High-Volume Businesses", price: "19,999", features: ["Everything in Pro", "Unlimited Chatbot Flows", "Bulk Broadcast Suite", "Full CRM Integration", "Dedicated Account Manager", "Staff Training Sessions", "1 Year Support", "Free Yearly Review"], cta: "Go Enterprise" }
+        ],
+        faq_badge: "Common Questions", faq_title: "Your Questions, Our Answers",
+        faqs: [
+          { q: "Can I get WhatsApp API without GST?", a: "Yes, 100%! This is our speciality. Through our Agent Method, Official Meta API setup happens without GST. We also handle Udyam/MSME registration." },
+          { q: "What's the difference between normal WhatsApp and Official API?", a: "Normal WhatsApp or WhatsApp Business app doesn't support bulk messaging and accounts can get banned. Official API gives unlimited messaging, AI chatbots, zero ban risk — and eligibility for the green tick badge!" },
+          { q: "How long does setup take?", a: "Through our process, you go live in 24–48 hours. This is the fastest setup in India. If documents are ready, sometimes it's done in a single day." },
+          { q: "Do I need any technical knowledge?", a: "Not at all! We handle everything — from setup to training. You just need to speak with us on the phone and we do the rest." },
+          { q: "Can my existing WhatsApp number be used?", a: "Yes, the API can be activated on your existing number. The SIM card just needs to be available during setup for verification." },
+          { q: "Are there any monthly charges?", a: "The setup fee is one-time. Meta's conversation-based charges are separate (very minimal). Our plans have no hidden fees." }
+        ],
+        form_badge: "Free Consultation", form_h1: "Book Your", form_h2: "Free Demo", form_h3: "Today",
+        form_sub: "Fill in your details and our WhatsApp expert will connect within 30 minutes — no pushy sales, just honest advice.",
+        form_direct: "Direct WhatsApp", form_panel_title: "Get Free Demo",
+        form_name: "Your Name *", form_phone: "Phone Number *", form_biz: "Business Type *", form_city: "City", form_msg: "Any Specific Question? (optional)",
+        form_select: "Select type",
+        form_submit: "Book Free Demo on WhatsApp", form_disc: "We reply within 30 minutes. No spam, ever.",
+        biz_types: ["Retail / Shop", "Restaurant / Food", "Coaching / Education", "Real Estate", "Healthcare", "Manufacturing", "E-commerce", "Services", "Other"],
+        contact_points: ["Free 15-minute consultation call", "Live demo of chatbot automation", "Customised plan for your business", "Answer all your questions honestly"],
+        foot_tagline: "India's most trusted WhatsApp Business API agency. We help small businesses automate and scale with official Meta API.",
+        foot_chat: "Chat on WhatsApp", foot_srv_title: "Services", foot_con_title: "Contact", foot_states: "India (15+ States)",
+        foot_services: ["WhatsApp API Setup", "AI Chatbot Development", "Bulk Broadcasting", "Udyam/MSME Filing", "CRM Integration"],
+        foot_rights: "© 2025 AutoWA Pro. All rights reserved.", foot_made: "Made with ❤️ in India — Serving 500+ businesses",
+        float_tip: "Chat with us!",
+        wa_msg: "Hi AutoWA Pro! I want to get Official WhatsApp API for my business. Can we discuss?",
+        chat_msgs: [
+          { from: "user", msg: "Is your product available?" },
+          { from: "bot", msg: "Yes! Stock is available. Which product do you need?" },
+          { from: "user", msg: "Send me the price list" },
+          { from: "bot", msg: "Sure! Here is our complete price list\n\nAnd there's a 15% special discount today!" },
+          { from: "bot", msg: "Order link: wa.me/order" }
+        ],
+        ticker_items: ["500+ Businesses", "99.9% Success Rate", "24hr Setup", "0 Accounts Banned", "15+ States Covered", "Udyam Filing Included", "Meta Authorized", "No GST Required"],
+        roi_month_extra: "/month extra"
+      },
+      hi: {
+        nav_features: "सुविधाएं", nav_roi: "ROI कैलकुलेटर", nav_roadmap: "कैसे काम करता है", nav_pricing: "मूल्य", nav_faq: "सवाल-जवाब", nav_demo: "फ्री डेमो",
+        hero_badge: "आधिकारिक Meta Business Partner", hero_h1: "अपने बिज़नेस को बदलें", hero_h2: "100% ऑटोमेटेड", hero_h3: "WhatsApp API से",
+        hero_sub: "बिना GST के Official Meta API सेटअप पाएं। हमारे खास Agent Method से — 24/7 ऑटो-रिप्लाई, बल्क मैसेजिंग, AI चैटबॉट, और ज़ीरो कागज़ी काम।",
+        hero_cta1: "अभी फ्री डेमो बुक करें", hero_cta2: "देखें कैसे काम करता है",
+        hero_tag1: "GST की ज़रूरत नहीं", hero_tag2: "वेबसाइट की ज़रूरत नहीं", hero_tag3: "24 घंटे में सेटअप", hero_tag4: "100% सफलता दर",
+        chat_name: "आपका बिज़नेस बॉट", chat_status: "ऑनलाइन — ऑटोमेटेड", chat_placeholder: "मैसेज टाइप करें...", fc_resp: "रिस्पॉन्स टाइम", fc_val: "तुरंत", fc_users: "सक्रिय यूज़र्स", fc_biz: "बिज़नेस",
+        seal_lbl: "गारंटीड",
+        guar_badge: "एक्सक्लूसिव Agent Method", guar_title: 'भारत का एकमात्र "100% गारंटीड" Meta API सेटअप',
+        guar_sub: "पारंपरिक Meta सेटअप में GST, एक्टिव वेबसाइट और हफ्तों की मेहनत लगती है। हमारा खास Agent Method इन सब को bypass करता है — 500+ बार किया है, हर बार काम आया।",
+        guar_cta: "फ्री कंसल्टेशन लें",
+        guar_points: ["GST नहीं चाहिए — बिना उसके वेरिफाई होता है", "वेबसाइट नहीं चाहिए — हम दस्तावेज़ देते हैं", "उद्यम/MSME रजिस्ट्रेशन हम करते हैं", "आधिकारिक ग्रीन-टिक के लिए eligible", "सेटअप फेल होने पर 100% पैसे वापस"],
+        stat1: "बिज़नेस सेवा में", stat2: "सेटअप सफलता दर", stat3: "औसत सेटअप समय", stat3_sfx: "घं", stat4: "राज्य कवर",
+        feat_badge: "आपको क्या मिलेगा", feat_title: "बिज़नेस ऑटोमेट और स्केल करने के लिए सब कुछ", feat_sub: "खास भारतीय बिज़नेस के लिए — वो टूल्स जो पहले लाखों में मिलते थे, अब छोटे बिज़नेस की कीमत पर।",
+        features: [
+          { title: "आधिकारिक API — ज़ीरो बैन रिस्क", desc: "असली Meta-वेरिफाइड API पाएं। आपका WhatsApp नंबर पूरी तरह सुरक्षित — कोई grey-zone टूल नहीं, कभी बैन नहीं।" },
+          { title: "स्मार्ट AI चैटबॉट 24/7", desc: "ग्राहकों के सवाल तुरंत जवाब दें, leads collect करें, catalogue भेजें — रात 3 बजे भी।" },
+          { title: "बल्क ब्रॉडकास्ट कैंपेन", desc: "असीमित contacts को प्रमोशनल मैसेज भेजें। ऑफर, नया स्टॉक या इवेंट — एक क्लिक में।" },
+          { title: "ज़ीरो कागज़ी काम", desc: "GST नहीं? वेबसाइट नहीं? कोई बात नहीं। हम उद्यम/MSME रजिस्ट्रेशन और Meta दस्तावेज़ सब करते हैं।" },
+          { title: "24–48 घंटे में लाइव", desc: "भारत में सबसे तेज़ WhatsApp API सेटअप। जहाँ दूसरे हफ्ते लगाते हैं, हम 2 दिन में लाइव कर देते हैं।" },
+          { title: "जीवनभर का सपोर्ट", desc: "असली इंसानी टीम, बॉट नहीं। हम आपको ट्रेन करते हैं, समस्याएं सुलझाते हैं — सेटअप के बाद भी।" }
+        ],
+        roi_badge: "रेवेन्यू कैलकुलेटर", roi_title: "आप कितना ज़्यादा कमाएंगे?", roi_sub: "स्लाइडर चलाएं और देखें WhatsApp ऑटोमेशन से आपकी आमदनी कितनी बढ़ेगी।",
+        roi_panel_title: "आपके बिज़नेस के नंबर", roi_l1: "मासिक Leads / Inquiries", roi_l2: "मौजूदा Conversion Rate", roi_l3: "औसत ऑर्डर वैल्यू (₹)",
+        roi_without: "ऑटोमेशन के बिना", roi_with: "AutoWA Pro के साथ", roi_boost: "2.5x conversion बूस्ट", roi_permonth: "प्रति माह",
+        roi_yearly: "साल में अतिरिक्त कमाई", roi_cta: "ज़्यादा कमाना शुरू करें",
+        road_badge: "हमारी प्रक्रिया", road_title: "5 आसान स्टेप में लाइव", road_sub: "मेहनत हम करते हैं। आप बस बैठें और देखें बिज़नेस ऑटोमेट होता है।",
+        road_cta: "आज ही सेटअप शुरू करें",
+        steps: [
+          { title: "फ्री कंसल्टेशन", desc: "15 मिनट की कॉल में आपके बिज़नेस की ज़रूरत समझते हैं।" },
+          { title: "दस्तावेज़ संभालना", desc: "उद्यम/MSME रजिस्ट्रेशन हम करते हैं — आप कुछ नहीं करते।" },
+          { title: "Meta वेरिफिकेशन", desc: "Agent Method से बिना GST के वेरिफाई हो जाते हैं।" },
+          { title: "API इंटीग्रेशन", desc: "AI चैटबॉट, ऑटो-रिप्लाई, बल्क मैसेजिंग — सब सेट होता है।" },
+          { title: "लाइव हों और बढ़ें", desc: "लाइव हैं! Leads ऑटोमेट करें और रेवेन्यू बढ़ते देखें।" }
+        ],
+        trust_badge: "AutoWA Pro क्यों", trust_title: "500+ बिज़नेस हमें क्यों चुनते हैं",
+        trust_items: [
+          { title: "भारत में सबसे तेज़ सेटअप", desc: "24–48 घंटे में गारंटीड API एक्टिवेशन" },
+          { title: "100% बैन-सेफ", desc: "आधिकारिक Meta API — कभी बैन का खतरा नहीं" },
+          { title: "एक्सपर्ट इंसानी सपोर्ट", desc: "असली टीम, बॉट नहीं — हमेशा उपलब्ध" },
+          { title: "कोई छुपा खर्च नहीं", desc: "एक बार की फीस, पारदर्शी pricing" },
+          { title: "GST की ज़रूरत नहीं", desc: "हमारा Agent Method इसे bypass करता है" },
+          { title: "500+ बिज़नेस की सेवा", desc: "15+ राज्यों में, 20+ उद्योगों में" }
+        ],
+        cert_label: "विश्वसनीय और प्रमाणित",
+        cert_items: ["Meta अधिकृत Partner", "ISO प्रमाणित प्रक्रिया", "5000+ APIs एक्टिवेट", "15+ राज्य कवर"],
+        testi_badge: "सफलता की कहानियाँ", testi_title: "असली बिज़नेस। असली नतीजे।", testi_sub: "सूरत के कपड़ा व्यापारी से दिल्ली के कोचिंग संस्थान तक — हमारे ग्राहक क्या कहते हैं।",
+        testimonials: [
+          { n: "राजेश कुमार", r: "कपड़ा व्यापारी, सूरत", i: "RK", q: "मेरे पास GST नहीं था, वेबसाइट नहीं थी। AutoWA Pro ने सब handle कर दिया। अब नए स्टॉक पर automatic message जाता है — बिक्री 40% बढ़ी!" },
+          { n: "अंजलि शर्मा", r: "कोचिंग संस्थान, दिल्ली", i: "AS", q: "रोज़ 200+ स्टूडेंट queries आती थीं। AI chatbot 90% खुद handle करता है। मेरे संस्थान के लिए सबसे अच्छा निवेश!" },
+          { n: "विक्रम सिंह", r: "रेस्टोरेंट ओनर, मुंबई", i: "VS", q: "Broadcast feature game-changer है। Weekend special भेजते हैं — 2 घंटे में टेबल फुल। Marketing खर्च 60% कम!" },
+          { n: "प्रिया मेहता", r: "रियल एस्टेट एजेंट, पुणे", i: "PM", q: "Property inquiries ऑटोमेट हो गई। कोई भी form भरे, तुरंत WhatsApp पर property details जाती है। कोई follow-up miss नहीं!" }
+        ],
+        price_badge: "मूल्य योजनाएं", price_title: "पारदर्शी मूल्य, कोई छुपी फीस नहीं", price_sub: "एक बार की सेटअप फीस। कोई मासिक subscription नहीं। कोई hidden charges नहीं।",
+        price_help: "कौन सा plan सही है समझ नहीं आया?", price_help_link: "WhatsApp पर बात करें", price_popular: "सबसे लोकप्रिय", price_once: "एक बार",
+        plans: [
+          { name: "स्टार्टर", tag: "शुरुआत के लिए परफेक्ट", price: "4,999", features: ["आधिकारिक API सेटअप", "1 AI चैटबॉट फ्लो", "1,000 मैसेज/दिन", "बेसिक ऑटो-रिप्लाई", "3 महीने सपोर्ट"], cta: "शुरू करें" },
+          { name: "प्रोफेशनल", tag: "सबसे लोकप्रिय", price: "9,999", features: ["पूर्ण Meta API सेटअप", "5 AI चैटबॉट फ्लो", "असीमित मैसेज", "स्मार्ट AI रिप्लाई", "बल्क ब्रॉडकास्ट टूल", "CRM इंटीग्रेशन", "प्रायोरिटी सपोर्ट", "6 महीने सपोर्ट"], cta: "सबसे अच्छा डील लें", popular: true },
+          { name: "एंटरप्राइज़", tag: "बड़े बिज़नेस के लिए", price: "19,999", features: ["Pro में सब कुछ", "असीमित चैटबॉट फ्लो", "बल्क ब्रॉडकास्ट सूट", "पूर्ण CRM इंटीग्रेशन", "डेडिकेटेड अकाउंट मैनेजर", "स्टाफ ट्रेनिंग सेशन", "1 साल सपोर्ट", "फ्री सालाना रिव्यू"], cta: "एंटरप्राइज़ लें" }
+        ],
+        faq_badge: "सामान्य प्रश्न", faq_title: "आपके सवाल, हमारे जवाब",
+        faqs: [
+          { q: "क्या बिना GST के WhatsApp API मिलेगा?", a: "हाँ, 100%! यही हमारी खासियत है। हमारे Agent Method से बिना GST के भी Official Meta API setup हो जाता है। हम उद्यम/MSME रजिस्ट्रेशन भी handle करते हैं।" },
+          { q: "Normal WhatsApp और Official API में क्या फर्क है?", a: "Normal WhatsApp में bulk messaging नहीं होती और account ban हो सकता है। Official API से unlimited messaging, AI chatbots, zero ban risk और green tick badge मिलता है!" },
+          { q: "Setup में कितना time लगता है?", a: "हमारे process के through 24–48 hours में live हो जाते हैं। यह India में सबसे fast setup है। अगर documents ready हैं तो एक दिन में भी हो जाता है।" },
+          { q: "क्या मुझे कोई technical knowledge चाहिए?", a: "बिल्कुल नहीं! हम सब कुछ handle करते हैं — setup से लेकर training तक। बस phone पे बात करनी है।" },
+          { q: "क्या existing WhatsApp number use हो सकता है?", a: "हाँ, आपके existing number पे API activate हो सकता है। Setup के वक्त SIM card available होना चाहिए।" },
+          { q: "Monthly कोई extra charges हैं?", a: "Setup fee एक बार की होती है। Meta के conversation-based charges अलग होते हैं (बहुत minimal)। हमारे plans में कोई hidden fees नहीं हैं।" }
+        ],
+        form_badge: "फ्री कंसल्टेशन", form_h1: "आज ही अपना", form_h2: "फ्री डेमो", form_h3: "बुक करें",
+        form_sub: "अपनी जानकारी भरें और हमारे WhatsApp expert 30 मिनट के अंदर संपर्क करेंगे — कोई ज़बरदस्ती नहीं।",
+        form_direct: "सीधे WhatsApp पर", form_panel_title: "फ्री डेमो पाएं",
+        form_name: "आपका नाम *", form_phone: "फोन नंबर *", form_biz: "बिज़नेस का प्रकार *", form_city: "शहर", form_msg: "कोई खास सवाल? (वैकल्पिक)",
+        form_select: "प्रकार चुनें",
+        form_submit: "WhatsApp पर फ्री डेमो बुक करें", form_disc: "हम 30 मिनट में जवाब देते हैं। कोई spam नहीं।",
+        biz_types: ["रिटेल / दुकान", "रेस्टोरेंट / खाना", "कोचिंग / शिक्षा", "रियल एस्टेट", "हेल्थकेयर", "मैन्युफैक्चरिंग", "E-commerce", "सेवाएं", "अन्य"],
+        contact_points: ["15 मिनट की फ्री consultation call", "चैटबॉट ऑटोमेशन का live demo", "आपके बिज़नेस के लिए customised plan", "सभी सवालों के ईमानदार जवाब"],
+        foot_tagline: "भारत की सबसे भरोसेमंद WhatsApp Business API एजेंसी। हम छोटे बिज़नेस को official Meta API से automate और scale करने में मदद करते हैं।",
+        foot_chat: "WhatsApp पर चैट करें", foot_srv_title: "सेवाएं", foot_con_title: "संपर्क", foot_states: "भारत (15+ राज्य)",
+        foot_services: ["WhatsApp API सेटअप", "AI चैटबॉट डेवलपमेंट", "बल्क ब्रॉडकास्टिंग", "उद्यम/MSME फाइलिंग", "CRM इंटीग्रेशन"],
+        foot_rights: "© 2025 AutoWA Pro. सर्वाधिकार सुरक्षित।", foot_made: "❤️ के साथ भारत में बनाया — 500+ बिज़नेस की सेवा",
+        float_tip: "हमसे बात करें!",
+        wa_msg: "नमस्ते AutoWA Pro! मुझे अपने बिज़नेस के लिए Official WhatsApp API चाहिए। क्या हम बात कर सकते हैं?",
+        chat_msgs: [
+          { from: "user", msg: "क्या आपका प्रोडक्ट उपलब्ध है?" },
+          { from: "bot", msg: "हाँ! अभी स्टॉक उपलब्ध है। कौन सा प्रोडक्ट चाहिए?" },
+          { from: "user", msg: "प्राइस लिस्ट भेजो" },
+          { from: "bot", msg: "ज़रूर! यह रही हमारी पूरी प्राइस लिस्ट\n\nआज 15% स्पेशल डिस्काउंट भी है!" },
+          { from: "bot", msg: "ऑर्डर लिंक: wa.me/order" }
+        ],
+        ticker_items: ["500+ बिज़नेस", "99.9% सफलता दर", "24 घंटे सेटअप", "0 अकाउंट बैन", "15+ राज्य", "उद्यम फाइलिंग शामिल", "Meta अधिकृत", "GST की ज़रूरत नहीं"],
+        roi_month_extra: "/महीना अतिरिक्त"
+      }
+    };
+
+    // ─── STATE ──────────────────────────────────────────────
+    let curLang = "en";
+    let chatIdx = 0;
+    let chatTimer;
+
+    // ─── WA ─────────────────────────────────────────────────
+    function openWA(msg) {
+      const m = msg || lang[curLang].wa_msg;
+      window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(m), "_blank");
+    }
+
+    // ─── NAV ─────────────────────────────────────────────────
+    window.addEventListener("scroll", () => {
+      document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 60);
+    });
+    function toggleMenu() {
+      document.getElementById("mobile-menu").classList.toggle("open");
+    }
+
+    // ─── LANG TOGGLE ─────────────────────────────────────────
+    function toggleLang() {
+      curLang = curLang === "en" ? "hi" : "en";
+      document.getElementById("lang-label").textContent = curLang === "en" ? "हिंदी" : "EN";
+      applyLang();
+    }
+
+    function applyLang() {
+      const d = lang[curLang];
+      // Simple text keys
+      document.querySelectorAll("[data-key]").forEach(el => {
+        const k = el.getAttribute("data-key");
+        if (d[k] !== undefined) el.textContent = d[k];
+      });
+      // Dynamic sections
+      buildTicker();
+      buildGuarPoints();
+      buildFeatures();
+      buildSteps();
+      buildTrust();
+      buildCerts();
+      buildTestimonials();
+      buildPricing();
+      buildFAQ();
+      buildContactPoints();
+      buildFooterServices();
+      buildChat();
+      buildSelect();
+      // ROI labels update
+      calcROI();
+    }
+
+    // ─── TICKER ──────────────────────────────────────────────
+    function buildTicker() {
+      const items = lang[curLang].ticker_items;
+      const svgCheck = `<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>`;
+      let html = "";
+      for (let i = 0; i < 2; i++) items.forEach(it => html += `<span class="tick-item">${svgCheck}${it}</span>`);
+      document.getElementById("ticker-track").innerHTML = html;
+    }
+
+    // ─── GUARANTEE POINTS ────────────────────────────────────
+    function buildGuarPoints() {
+      const svgCheck = `<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>`;
+      document.getElementById("guar-points").innerHTML = lang[curLang].guar_points.map(p => `<li>${svgCheck}${p}</li>`).join("");
+    }
+
+    // ─── FEATURES ────────────────────────────────────────────
+    const featIcons = [
+      `<svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>`,
+      `<svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>`,
+      `<svg viewBox="0 0 24 24"><path d="M18 11.5c0-2.76-2.24-5-5-5H5c-2.76 0-5 2.24-5 5v6c0 2.76 2.24 5 5 5h8c2.76 0 5-2.24 5-5v-1.37l4 2.37v-8l-4 2.37V11.5z"/></svg>`,
+      `<svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>`,
+      `<svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.71L11 12.41V7h2v4.59l3.71 3.71-1.42 1.41z"/></svg>`,
+      `<svg viewBox="0 0 24 24"><path d="M11.5 2C6.81 2 3 5.81 3 10.5S6.81 19 11.5 19h.5v3c4.86-2.34 8-7 8-11.5C20 5.81 16.19 2 11.5 2zm1 14.5h-2v-2h2v2zm0-4h-2c0-3.25 3-3 3-5 0-1.1-.9-2-2-2s-2 .9-2 2h-2c0-2.21 1.79-4 4-4s4 1.79 4 4c0 2.5-3 2.75-3 5z"/></svg>`
+    ];
+    function buildFeatures() {
+      document.getElementById("feat-grid").innerHTML = lang[curLang].features.map((f, i) => `
+    <div class="feat-card">
+      <div class="feat-icon">${featIcons[i]}</div>
+      <div class="feat-title">${f.title}</div>
+      <div class="feat-desc">${f.desc}</div>
+    </div>`).join("");
+    }
+
+    // ─── STEPS ───────────────────────────────────────────────
+    const stepIcons = [
+      `<svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>`,
+      `<svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>`,
+      `<svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>`,
+      `<svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.71L11 12.41V7h2v4.59l3.71 3.71-1.42 1.41z"/></svg>`,
+      `<svg viewBox="0 0 24 24"><path d="M9.19 6.35c-2.04 2.29-3.44 5.58-3.57 5.89L2 10.69 6.57 6.12l2.62.23zm10.46 7.46l-4.57 4.57-1.55-3.62c.31-.13 3.59-1.53 5.89-3.57l.23 2.62zM13.5 2.1L4.07 11.53c-.39.39-.39 1.02 0 1.41l6.99 6.99c.39.39 1.02.39 1.41 0L21.9 10.5C23.24 9.16 24 7.38 24 5.5c0-3.59-2.91-5.5-5.5-5.5-1.88 0-3.66.76-5 2.1zM18 8c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>`
+    ];
+    function buildSteps() {
+      const g = document.getElementById("steps-grid");
+      g.innerHTML = `<div class="steps-line"></div>` + lang[curLang].steps.map((s, i) => `
+    <div class="step">
+      <div class="step-icon-wrap">
+        <div class="step-icon">${stepIcons[i]}</div>
+        <div class="step-num">${i + 1}</div>
+      </div>
+      <div class="step-title">${s.title}</div>
+      <div class="step-desc">${s.desc}</div>
+    </div>`).join("");
+    }
+
+    // ─── TRUST ───────────────────────────────────────────────
+    const trustIcons = [
+      `<svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.71L11 12.41V7h2v4.59l3.71 3.71-1.42 1.41z"/></svg>`,
+      `<svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>`,
+      `<svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>`,
+      `<svg viewBox="0 0 24 24"><path d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/></svg>`,
+      `<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>`,
+      `<svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>`
+    ];
+    function buildTrust() {
+      document.getElementById("trust-grid").innerHTML = lang[curLang].trust_items.map((t, i) => `
+    <div class="trust-card">
+      <div class="trust-icon">${trustIcons[i]}</div>
+      <div class="trust-title">${t.title}</div>
+      <div class="trust-desc">${t.desc}</div>
+    </div>`).join("");
+    }
+
+    function buildCerts() {
+      const certSvgs = [
+        `<svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>`,
+        `<svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>`,
+        `<svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`,
+        `<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>`
+      ];
+      document.getElementById("cert-items").innerHTML = lang[curLang].cert_items.map((c, i) => `<div class="cert-item">${certSvgs[i]}${c}</div>`).join("");
+    }
+
+    // ─── TESTIMONIALS ─────────────────────────────────────────
+    const starSvg = `<svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`;
+    function buildTestimonials() {
+      document.getElementById("testi-grid").innerHTML = lang[curLang].testimonials.map(t => `
+    <div class="testi-card">
+      <div class="stars">${starSvg.repeat(5)}</div>
+      <div class="testi-quote">"${t.q}"</div>
+      <div class="testi-author">
+        <div class="testi-avatar">${t.i}</div>
+        <div><div class="testi-name">${t.n}</div><div class="testi-role">${t.r}</div></div>
+      </div>
+    </div>`).join("");
+    }
+
+    // ─── PRICING ──────────────────────────────────────────────
+    function buildPricing() {
+      const d = lang[curLang];
+      const checkSvg = `<svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`;
+      const waSvg = `<svg style="width:16px;height:16px;fill:#000" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.557 4.126 1.532 5.862L0 24l6.29-1.51A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.79 9.79 0 01-5.064-1.404l-.363-.215-3.735.897.935-3.626-.236-.372A9.791 9.791 0 012.182 12C2.182 6.575 6.575 2.182 12 2.182S21.818 6.575 21.818 12 17.425 21.818 12 21.818z"/></svg>`;
+      document.getElementById("pricing-grid").innerHTML = d.plans.map((p, i) => `
+    <div class="price-card ${p.popular ? 'popular' : ''}">
+      ${p.popular ? `<div class="popular-badge">${d.price_popular}</div>` : ''}
+      <div class="price-tag">${p.tag}</div>
+      <div class="price-name">${p.name}</div>
+      <div class="price-amount"><span class="price-rs">₹${p.price}</span></div>
+      <div class="price-once">${d.price_once}</div>
+      <ul class="price-features">${p.features.map(f => `<li>${checkSvg}${f}</li>`).join("")}</ul>
+      <button class="btn ${p.popular ? 'btn-primary' : 'btn-outline'}" onclick="openWA('Hi AutoWA Pro! I am interested in the ${p.name} plan at ₹${p.price}. Can we discuss?')" style="width:100%;justify-content:center">${waSvg} ${p.cta}</button>
+    </div>`).join("");
+    }
+
+    // ─── FAQ ──────────────────────────────────────────────────
+    function buildFAQ() {
+      document.getElementById("faq-list").innerHTML = lang[curLang].faqs.map((f, i) => `
+    <div class="faq-item ${i === 0 ? 'open' : ''}">
+      <button class="faq-q" onclick="toggleFAQ(this)">
+        ${f.q}
+        <svg class="faq-arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+      </button>
+      <div class="faq-a">${f.a}</div>
+    </div>`).join("");
+    }
+    function toggleFAQ(btn) {
+      const item = btn.closest(".faq-item");
+      item.classList.toggle("open");
+    }
+
+    // ─── CONTACT POINTS ──────────────────────────────────────
+    const checkSvgSm = `<svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`;
+    function buildContactPoints() {
+      document.getElementById("contact-points").innerHTML = lang[curLang].contact_points.map(p => `<li>${checkSvgSm}${p}</li>`).join("");
+    }
+
+    // ─── FOOTER SERVICES ─────────────────────────────────────
+    function buildFooterServices() {
+      const dotSvg = `<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>`;
+      document.getElementById("foot-services").innerHTML = lang[curLang].foot_services.map(s => `<li>${dotSvg}${s}</li>`).join("");
+    }
+
+    // ─── SELECT OPTIONS ──────────────────────────────────────
+    function buildSelect() {
+      const d = lang[curLang];
+      const sel = document.getElementById("f-biz");
+      sel.innerHTML = `<option value="">${d.form_select}</option>` + d.biz_types.map(t => `<option value="${t}">${t}</option>`).join("");
+    }
+
+    // ─── CHAT MOCKUP ─────────────────────────────────────────
+    function buildChat() {
+      clearTimeout(chatTimer);
+      chatIdx = 0;
+      const body = document.getElementById("chat-body");
+      body.innerHTML = "";
+      const msgs = lang[curLang].chat_msgs;
+      function addMsg() {
+        if (chatIdx >= msgs.length) { chatIdx = 0; setTimeout(() => { body.innerHTML = ""; addMsg(); }, 3000); return; }
+        const m = msgs[chatIdx++];
+        const div = document.createElement("div");
+        div.className = "msg " + (m.from === "user" ? "msg-user" : "msg-bot");
+        div.textContent = m.msg;
+        body.appendChild(div);
+        body.scrollTop = body.scrollHeight;
+        chatTimer = setTimeout(addMsg, 1200);
+      }
+      addMsg();
+    }
+
+    // ─── ROI CALCULATOR ──────────────────────────────────────
+    function calcROI() {
+      const leads = +document.getElementById("sl-leads").value;
+      const conv = +document.getElementById("sl-conv").value;
+      const aov = +document.getElementById("sl-aov").value;
+      const d = lang[curLang];
+      document.getElementById("val-leads").textContent = leads.toLocaleString("en-IN");
+      document.getElementById("val-conv").textContent = conv + "%";
+      document.getElementById("val-aov").textContent = "₹" + aov.toLocaleString("en-IN");
+      const curr = leads * (conv / 100) * aov;
+      const proj = leads * ((conv * 2.5) / 100) * aov;
+      const extraM = proj - curr;
+      const extraY = extraM * 12;
+      document.getElementById("res-curr").textContent = "₹" + Math.round(curr).toLocaleString("en-IN");
+      document.getElementById("res-proj").textContent = "₹" + Math.round(proj).toLocaleString("en-IN");
+      document.getElementById("res-year").textContent = "₹" + Math.round(extraY).toLocaleString("en-IN");
+      document.getElementById("res-month-sub").textContent = "= ₹" + Math.round(extraM).toLocaleString("en-IN") + " " + d.roi_month_extra;
+    }
+
+    // ─── FORM SUBMIT ─────────────────────────────────────────
+    function submitForm(e) {
+      e.preventDefault();
+      const name = document.getElementById("f-name").value;
+      const phone = document.getElementById("f-phone").value;
+      const biz = document.getElementById("f-biz").value;
+      const city = document.getElementById("f-city").value;
+      const msg = document.getElementById("f-msg").value;
+      const isHi = curLang === "hi";
+      const waMsg = isHi
+        ? `नमस्ते AutoWA Pro!\n\nनाम: ${name}\nफोन: ${phone}\nबिज़नेस: ${biz}\nशहर: ${city}\n\nसंदेश: ${msg || "मुझे फ्री डेमो बुक करना है।"}`
+        : `Hi AutoWA Pro!\n\nName: ${name}\nPhone: ${phone}\nBusiness: ${biz}\nCity: ${city}\n\nMessage: ${msg || "I want to book a free demo."}`;
+      openWA(waMsg);
+    }
+
+    // ─── COUNTER ANIMATION ───────────────────────────────────
+    function animateCounters() {
+      document.querySelectorAll(".count").forEach(el => {
+        const target = +el.dataset.target;
+        let val = 0;
+        const step = target / 80;
+        const id = setInterval(() => {
+          val += step;
+          if (val >= target) { el.textContent = target; clearInterval(id); }
+          else el.textContent = Math.floor(val);
+        }, 16);
+      });
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { animateCounters(); observer.disconnect(); } });
+    }, { threshold: 0.3 });
+    const statsEl = document.getElementById("stats");
+    if (statsEl) observer.observe(statsEl);
+
+    // ─── INIT ────────────────────────────────────────────────
+    applyLang();
+  </script>
+</body>
+
+</html>
